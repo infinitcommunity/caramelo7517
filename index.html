@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>CARAMELO7517 | INFINIT COMMUNITY</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+
+:root{
+  --purple:#7c3aed;
+  --blue:#2563eb;
+  --dark:#070711;
+  --glass:rgba(15,15,30,.75);
+}
+
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;
+  color:#fff;
+  background:
+    radial-gradient(800px 500px at 20% 10%, rgba(124,58,237,.25), transparent 60%),
+    radial-gradient(900px 600px at 90% 20%, rgba(37,99,235,.20), transparent 60%),
+    linear-gradient(180deg,var(--dark),#000);
+  display:flex;
+  justify-content:center;
+  padding:6vh 20px;
+}
+
+/* BOTÃO FIXO PLAY/PAUSE */
+.musicControl{
+  position:fixed;
+  top:20px;
+  right:20px;
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,var(--purple),var(--blue));
+  cursor:pointer;
+  font-size:20px;
+  box-shadow:0 0 25px rgba(124,58,237,.6);
+  transition:.2s;
+  z-index:999;
+}
+.musicControl:hover{
+  transform:scale(1.1);
+}
+
+.wrap{width:min(950px,100%)}
+
+.pillbar{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.pill{
+  padding:10px 18px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:900;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.15);
+}
+
+.cardShell{
+  padding:2px;
+  border-radius:30px;
+  background:linear-gradient(120deg,var(--purple),var(--blue),var(--purple));
+  background-size:300% 300%;
+  animation:borderMove 6s linear infinite;
+}
+
+@keyframes borderMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.card{
+  background:var(--glass);
+  border-radius:28px;
+  padding:35px;
+  backdrop-filter:blur(20px);
+  box-shadow:0 30px 90px rgba(0,0,0,.8);
+}
+
+.header{
+  display:flex;
+  gap:20px;
+  align-items:center;
+}
+
+.avatar{
+  width:110px;
+  height:110px;
+  border-radius:22px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.2);
+}
+
+.avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.title{
+  font-size:36px;
+  font-weight:950;
+  text-transform:uppercase;
+}
+
+.sub{
+  margin-top:10px;
+  font-size:16px;
+  opacity:.85;
+}
+
+.sep{
+  height:1px;
+  margin:25px 0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);
+}
+
+.btn{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:28px 26px;
+  border-radius:24px;
+  text-decoration:none;
+  color:#fff;
+  background:linear-gradient(135deg,#14142a,#0b0b16);
+  border:1px solid rgba(124,58,237,.4);
+  margin-bottom:22px;
+  transition:.25s;
+}
+
+.btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 0 40px rgba(124,58,237,.6);
+}
+
+.tag{
+  padding:14px 24px;
+  border-radius:999px;
+  font-weight:900;
+  font-size:14px;
+  background:linear-gradient(135deg,var(--purple),var(--blue));
+}
+
+.coupon{
+  padding:22px;
+  border-radius:22px;
+  background:linear-gradient(135deg,#14142a,#0b0b16);
+  border:1px solid rgba(124,58,237,.35);
+}
+
+.codeBox{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px;
+  border-radius:18px;
+  background:#0a0a18;
+  border:1px solid rgba(37,99,235,.4);
+}
+
+kbd{
+  font-size:20px;
+  font-weight:950;
+}
+
+button{
+  padding:14px 22px;
+  border-radius:18px;
+  border:none;
+  cursor:pointer;
+  font-weight:950;
+  background:linear-gradient(135deg,var(--purple),var(--blue));
+  color:#fff;
+}
+
+.preview{
+  margin-top:30px;
+  padding:22px;
+  border-radius:22px;
+  background:linear-gradient(135deg,#14142a,#0b0b16);
+  border:1px solid rgba(124,58,237,.35);
+}
+
+.preview img{
+  width:100%;
+  border-radius:20px;
+  border:1px solid rgba(37,99,235,.4);
+}
+
+footer{
+  margin-top:22px;
+  text-align:center;
+  font-size:12px;
+  opacity:.6;
+}
+
+.toast{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#000c;
+  padding:12px 16px;
+  border-radius:999px;
+  opacity:0;
+  transition:.3s;
+}
+
+.toast.show{opacity:1}
+</style>
+</head>
+
+<body>
+
+<div class="musicControl" onclick="toggleMusic()" id="musicBtn">⏸</div>
+
+<audio id="bgMusic" autoplay loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<div class="wrap">
+
+  <div class="pillbar">
+    <div class="pill">INFINIT COMMUNITY</div>
+    <div class="pill">ONLINE</div>
+  </div>
+
+  <div class="cardShell">
+    <div class="card">
+
+      <div class="header">
+        <div class="avatar">
+          <img src="caramelo-avatar.png">
+        </div>
+        <div>
+          <div class="title">CARAMELO7517 | INFINIT COMMUNITY</div>
+          <div class="sub">Link oficial + cupom de desconto — use e ganhe 10% no site.</div>
+        </div>
+      </div>
+
+      <div class="sep"></div>
+
+      <a class="btn" href="https://infinitcheats.mginex.site/?referenceCode=CARAMELO7517" target="_blank">
+        <strong>ENTRAR NO SITE COM REFERÊNCIA</strong>
+        <div class="tag">ABRIR</div>
+      </a>
+
+      <div class="coupon">
+        <div class="codeBox">
+          <kbd>CARAMELO10</kbd>
+          <button onclick="copyAndGo()">COPIAR</button>
+        </div>
+      </div>
+
+      <div class="preview">
+        <img src="preview-site.png" onclick="go()">
+      </div>
+
+      <footer>© 2026 INFINIT COMMUNITY • CARAMELO7517</footer>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Cupom copiado! Redirecionando...</div>
+
+<script>
+const music=document.getElementById("bgMusic");
+const btn=document.getElementById("musicBtn");
+music.volume=0.6;
+
+window.addEventListener("load",()=>{
+  const p=music.play();
+  if(p!==undefined){
+    p.catch(()=>{
+      document.addEventListener("click",()=>music.play(),{once:true});
+    });
+  }
+});
+
+function toggleMusic(){
+  if(music.paused){
+    music.play();
+    btn.textContent="⏸";
+  }else{
+    music.pause();
+    btn.textContent="▶";
+  }
+}
+
+function go(){
+  window.open("https://infinitcheats.mginex.site/?referenceCode=CARAMELO7517","_blank");
+}
+
+function copyAndGo(){
+  navigator.clipboard.writeText("CARAMELO10");
+  const t=document.getElementById("toast");
+  t.classList.add("show");
+  setTimeout(()=>{
+    t.classList.remove("show");
+    go();
+  },900);
+}
+</script>
+
+</body>
+</html>
